@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AccessMap – Kampüs Haritası</title>
+    <link rel="stylesheet" href="leaflet/leaflet.css">
+    <style>
+        html, body, #harita { height: 100%; width: 100%; margin: 0; }
+        body { font-family: "Segoe UI", sans-serif; color: #1e1a2e; background: #f7f5fc; }
+
+        .bant {
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            z-index: 1000; display: none; max-width: 80%;
+            background: #fff8e6; color: #6b4100; border: 1px solid #f0d9a8;
+            padding: 8px 12px; border-radius: 8px; font-size: 13px;
+        }
+
+        .lejant {
+            position: absolute; left: 10px; bottom: 22px; z-index: 1000;
+            background: #ffffff; border: 1px solid #e3ddf2; border-radius: 8px;
+            padding: 8px 10px; font-size: 12px; line-height: 1.7;
+        }
+        .lejant .cizgi { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; }
+        .lejant .rota { border-top: 4px solid #5a2fc2; }
+        .lejant .baglanti { border-top: 3px dashed #5e5873; }
+        .lejant .merdiven { border-top: 4px dotted #b42318; }
+
+        .pin {
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font: 700 14px "Segoe UI", sans-serif; color: #fff;
+            border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+        }
+        .pin-a { background: #1b7a46; }
+        .pin-b { background: #5a2fc2; }
+        .engel {
+            width: 26px; height: 26px; border-radius: 6px; background: #b42318; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font: 700 16px "Segoe UI", sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+        }
+        .engel-secim { background: #8a5300; }
+        .hata { padding: 24px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="harita" role="application" aria-label="Muğla Sıtkı Koçman Üniversitesi kampüs haritası"></div>
+    <div id="bant" class="bant" role="status"></div>
+    <div id="lejant" class="lejant" aria-label="Harita açıklaması">
+        <div><span class="cizgi rota"></span>Rota (yol ağı)</div>
+        <div><span class="cizgi baglanti"></span>Bina bağlantısı (yaklaşık)</div>
+        <div><span class="cizgi merdiven"></span>Merdivenli bölüm</div>
+        <div><b style="color:#b42318">!</b> Onaylanmış engel</div>
+    </div>
+
+    <script src="leaflet/leaflet.js"></script>
+    <script>
+    (function () {
+        function gonder(mesaj) {
+            if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage(mesaj);
+        }
+
+        // Kullanıcı girdisi (engel açıklaması) HTML olarak yorumlanmasın
+        function guvenli(metin) {
+            return String(metin || "").replace(/[&<>"']/g, function (c) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+            });
+        }
+
+        if (typeof L === "undefined") {
+            document.body.innerHTML = '<p class="hata">Harita bileşeni yüklenemedi.</p>';
+            gonder({ tur: "hata", mesaj: "Leaflet kütüphanesi yüklenemedi." });
+            return;
+        }
+
+        const harita = L.map("harita", { zoomControl: true, zoomSnap: 0.25 }).setView([37.1660, 28.3745], 16);
+
+        // Projenin ilk sürümündeki CARTO altlığı ve anahtarı korunmuştur (CARTO artık anahtarsız isteğe izin vermiyor)
+        const altlik = L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_4tl7_1_fe51e61929318746d1da3314", {
+            maxZoom: 20,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları &copy; CARTO'
+        }).addTo(harita);
+
+        const bant = document.getElementById("bant");
+        function bantGoster(metin) { bant.textContent = metin; bant.style.display = metin ? "block" : "none"; }
+
+        // Uyarı yalnızca altlık hiç yüklenemiyorsa gösterilir; tek tük karo hatası (ör. çok yakın
+        // yakınlaştırmada) uyarı nedeni değildir. Bir karo sonradan yüklenirse uyarı kalkar.
+        let altlikHatasi = 0, altlikBasarili = 0, altlikBandi = false;
+        altlik.on("tileerror", function () {
+            altlikHatasi++;
+            if (altlikHatasi >= 3 && altlikBasarili === 0 && !altlikBandi) {
+                altlikBandi = true;
+                bantGoster("Harita altlığı yüklenemedi; internet bağlantınızı kontrol edin. Rota çizimi yine de çalışır.");
+            }
+        });
+        altlik.on("tileload", function () {
+            altlikBasarili++;
+            if (altlikBandi) { altlikBandi = false; bantGoster(""); }
+        });
+
+        const konumKatmani = L.layerGroup().addTo(harita);
+        const engelKatmani = L.layerGroup().addTo(harita);
+        const rotaKatmani = L.layerGroup().addTo(harita);
+        const secimKatmani = L.layerGroup().addTo(harita);
+        const konumlar = {};
+        const isaretciler = {};
+        let secimModu = false;
+
+        function pinIkonu(harf, sinif, aciklama) {
+            return L.divIcon({
+                className: "",
+                html: '<div class="pin ' + sinif + '" role="img" aria-label="' + guvenli(aciklama) + '">' + harf + "</div>",
+                iconSize: [30, 30], iconAnchor: [15, 15]
+            });
+        }
+        function engelIkonu(sinif) {
+            return L.divIcon({ className: "", html: '<div class="engel ' + (sinif || "") + '">!</div>', iconSize: [26, 26], iconAnchor: [13, 13] });
+        }
+
+        // Verilen alanı ekrana sığdırır. Sol alttaki açıklama kutusu rotanın üstünü kapatmasın diye
+        // alt kenarda daha fazla boşluk bırakılır. Pencere boyutu değişmiş olabileceği için önce boyut yenilenir.
+        function sigdir(alan, altBosluk) {
+            harita.invalidateSize();
+            harita.fitBounds(alan, { paddingTopLeft: [30, 30], paddingBottomRight: [30, altBosluk === undefined ? 150 : altBosluk], maxZoom: 18, animate: false });
+        }
+
+        window.accessMap = {
+            konumlariYukle: function (liste) {
+                konumKatmani.clearLayers();
+                liste.forEach(function (k) {
+                    konumlar[k.id] = k;
+                    const isaretci = L.circleMarker([k.enlem, k.boylam], {
+                        radius: 6, color: "#5a2fc2", weight: 2, fillColor: "#ffffff", fillOpacity: 1
+                    }).bindTooltip(guvenli(k.ad)).addTo(konumKatmani);
+                    isaretci.on("click", function () { gonder({ tur: "konumTiklandi", id: k.id }); });
+                    isaretciler[k.id] = isaretci;
+                });
+                // Açılışta bütün kampüs konumları görünür olsun
+                if (liste.length > 0)
+                    sigdir(L.latLngBounds(liste.map(function (k) { return [k.enlem, k.boylam]; })), 30);
+            },
+
+            konumaOdaklan: function (id) {
+                const k = konumlar[id];
+                if (!k) return;
+                harita.setView([k.enlem, k.boylam], 18);
+                isaretciler[id].openTooltip();
+            },
+
+            engelleriGoster: function (liste) {
+                engelKatmani.clearLayers();
+                liste.forEach(function (e) {
+                    L.marker([e.enlem, e.boylam], { icon: engelIkonu(), title: "Engel: " + e.tur, alt: "Engel: " + e.tur })
+                        .bindPopup("<b>" + guvenli(e.tur) + "</b><br>" + guvenli(e.aciklama))
+                        .addTo(engelKatmani);
+                });
+            },
+
+            rotaCiz: function (r) {
+                rotaKatmani.clearLayers();
+                const n = r.noktalar;
+                const yol = n.slice(1, n.length - 1);
+
+                // Bina merkezinden yola ve yoldan hedef binaya olan kısımlar yaklaşık bağlantıdır
+                const baglanti = { color: "#5e5873", weight: 3, dashArray: "4 6" };
+                L.polyline([n[0], n[1]], baglanti).addTo(rotaKatmani);
+                L.polyline([n[n.length - 2], n[n.length - 1]], baglanti).addTo(rotaKatmani);
+
+                L.polyline(yol, { color: "#ffffff", weight: 9, opacity: 0.9 }).addTo(rotaKatmani);
+                L.polyline(yol, { color: "#5a2fc2", weight: 5 }).addTo(rotaKatmani);
+                r.merdivenler.forEach(function (m) {
+                    L.polyline(m, { color: "#b42318", weight: 5, dashArray: "2 7" }).addTo(rotaKatmani);
+                });
+
+                L.marker([r.baslangic.enlem, r.baslangic.boylam], {
+                    icon: pinIkonu("A", "pin-a", "Başlangıç: " + r.baslangic.ad), title: "Başlangıç: " + r.baslangic.ad, zIndexOffset: 1000
+                }).addTo(rotaKatmani);
+                L.marker([r.hedef.enlem, r.hedef.boylam], {
+                    icon: pinIkonu("B", "pin-b", "Hedef: " + r.hedef.ad), title: "Hedef: " + r.hedef.ad, zIndexOffset: 1000
+                }).addTo(rotaKatmani);
+
+                sigdir(L.latLngBounds(n));
+            },
+
+            rotaTemizle: function () { rotaKatmani.clearLayers(); },
+
+            secimModunuAc: function () {
+                secimModu = true;
+                harita.getContainer().style.cursor = "crosshair";
+                document.getElementById("lejant").style.display = "none";
+            },
+
+            secimiTemizle: function () { secimKatmani.clearLayers(); }
+        };
+
+        harita.on("click", function (e) {
+            if (!secimModu) return;
+            secimKatmani.clearLayers();
+            L.marker(e.latlng, { icon: engelIkonu("engel-secim"), title: "Seçilen engel konumu" }).addTo(secimKatmani);
+            gonder({ tur: "noktaSecildi", enlem: e.latlng.lat, boylam: e.latlng.lng });
+        });
+
+        gonder({ tur: "hazir" });
+    })();
+    </script>
+</body>
+</html>
