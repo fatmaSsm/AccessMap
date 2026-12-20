@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.pdb
+
+# Local application data
+accessmap_veri.json
+accessmap_veri.json.*
+WebView2/
+*.WebView2/
+Fotograflar/
+
+# Temporary files
+*.cache
+*.log
+Thumbs.db
+Desktop.ini
