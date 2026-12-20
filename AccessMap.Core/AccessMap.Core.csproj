@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- OpenStreetMap'ten alınan kampüs yol ağı kütüphanenin içine gömülür -->
+    <EmbeddedResource Include="Veri\kampus_yol_agi.json" LogicalName="kampus_yol_agi.json" />
+  </ItemGroup>
+</Project>

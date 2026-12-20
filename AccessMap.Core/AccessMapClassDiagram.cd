@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AccessMap.Core.Models.Kullanici">
+    <Position X="8" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>sAECAgAAAGAAAAAgCAAAEAAAAAAgAgAAAAAAAEABwBI=</HashCode>
+      <FileName>Models\Kullanici.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Yonetici">
+    <Position X="10" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MAAAAAABAAAAAAAAAAAAAAAAAAAAAAgAAAACAAAAABA=</HashCode>
+      <FileName>Models\Yonetici.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.RotaYontemleri.RotaSecimYontemi">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <NestedTypes>
+      <Class Name="AccessMap.Core.RotaYontemleri.RotaSecimYontemi.YolSonucu" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>RotaYontemleri\RotaSecimYontemi.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="AccessMap.Core.RotaYontemleri.RotaSecimYontemi.Adim" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>RotaYontemleri\RotaSecimYontemi.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAIBAAJAAAAABAAOAACQBBQQAAAgEAABAgAAAAgEAAA=</HashCode>
+      <FileName>RotaYontemleri\RotaSecimYontemi.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.723" />
+  </Class>
+  <Class Name="AccessMap.Core.RotaYontemleri.EnKisaRotaYontemi">
+    <Position X="0.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>RotaYontemleri\EnKisaRotaYontemi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.RotaYontemleri.EngelsizRotaYontemi">
+    <Position X="4.25" Y="0.5" Width="1.5" />
+    <InheritanceLine Type="AccessMap.Core.RotaYontemleri.RotaSecimYontemi" ManuallyRouted="true" FixedFromPoint="true">
+      <Path>
+        <Point X="3.188" Y="6.42" />
+        <Point X="3.188" Y="6.66" />
+        <Point X="4.01" Y="6.66" />
+        <Point X="4.01" Y="1.823" />
+        <Point X="4.25" Y="1.823" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAAAAAAAAACABBQAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>RotaYontemleri\EngelsizRotaYontemi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.RotaYontemleri.AracYolundanUzakRotaYontemi">
+    <Position X="4.25" Y="3.5" Width="1.5" />
+    <InheritanceLine Type="AccessMap.Core.RotaYontemleri.EngelsizRotaYontemi" ManuallyRouted="true" FixedToPoint="true">
+      <Path>
+        <Point X="5" Y="3.146" />
+        <Point X="5" Y="3.338" />
+        <Point X="4.938" Y="3.338" />
+        <Point X="4.938" Y="3.5" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>RotaYontemleri\EngelsizRotaYontemi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.RotaYontemleri.KayitliYolRotaYontemi">
+    <Position X="6" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>RotaYontemleri\EngelsizRotaYontemi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Rota">
+    <Position X="12.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAIAAAgAAAJEUCCAAEAUAAAAAiAAAAEggAAAAAA=</HashCode>
+      <FileName>Models\Rota.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Konum">
+    <Position X="0.5" Y="11.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BQACQAgAgAAIAABEIAAAACAAAAAIAAAAAAAAAIAAAGA=</HashCode>
+      <FileName>Models\Konum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Engel">
+    <Position X="2.25" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>JAACQAgAGAAAEIAAAAAAAAAEAAAAAAAiAAAAAoAAAAA=</HashCode>
+      <FileName>Models\Engel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Bildirim">
+    <Position X="0.5" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAACgAAQAAAQAAEAAAAQAAAAEAgAAAAIAAgAAAhAAAA=</HashCode>
+      <FileName>Models\Bildirim.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.EngelBildirimi">
+    <Position X="4" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>hAACQAgAMAAAAAEBAAACAAAAAAAEAAAAAAAAAqAIUAg=</HashCode>
+      <FileName>Models\EngelBildirimi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Models.Koordinat">
+    <Position X="2.25" Y="12" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQASAgAAAAAAQAEAAAAAAAwAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Koordinat.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.BildirimServisi">
+    <Position X="5.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAAAAABAABAAAAAAAAAAQAEAAgAAAAAAA=</HashCode>
+      <FileName>Servisler\BildirimServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.DogrulamaHatasi">
+    <Position X="7.5" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Servisler\DogrulamaHatasi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.EngelBildirimServisi">
+    <Position X="11" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAkAAAAAQAAAIAAQAAAgREAAgAgQAACCAAAAgEAg=</HashCode>
+      <FileName>Servisler\EngelBildirimServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.KullaniciServisi">
+    <Position X="9.25" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AICAQAAAAABAAAAAAEAAIAABIAQAAAUIEAABAAACAAA=</HashCode>
+      <FileName>Servisler\KullaniciServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.Oturum">
+    <Position X="5.75" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAABAAAAAAAAAAAAAAgCAAAAABAAAAAA=</HashCode>
+      <FileName>Servisler\Oturum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Servisler.VeriDeposu">
+    <Position X="7.5" Y="8.75" Width="1.5" />
+    <NestedTypes>
+      <Class Name="AccessMap.Core.Servisler.VeriDeposu.VeriDosyasi" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Servisler\VeriDeposu.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAECAAgAAAACEAAACAoACAIAAAACAAAIQAAAAAEA=</HashCode>
+      <FileName>Servisler\VeriDeposu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Harita.KampusKonumlari">
+    <Position X="12.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIIAAAgAAAAAAAAAAAAAAAQQAAAAAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>Harita\KampusKonumlari.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Harita.YolAgi">
+    <Position X="12.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EQABAAAAAAAAQAAAIAAAAAIAAAAAAAQIAAAEABAAEAA=</HashCode>
+      <FileName>Harita\YolAgi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Harita.YolBaglantisi">
+    <Position X="14.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAICAAAAAAAQAAAAQAAAAAAEAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Harita\YolBaglantisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Harita.YolDugumu">
+    <Position X="14.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAEAEAAAAA=</HashCode>
+      <FileName>Harita\YolDugumu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Harita.YolKenari">
+    <Position X="14.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CQgABAAAACAAAAAgCBCAAQAAAAAEAAABQAAAAAAAAAA=</HashCode>
+      <FileName>Harita\YolKenari.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AccessMap.Core.Guvenlik.ParolaHasher">
+    <Position X="11" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAEAAAAAAAAAAAAAAAAAMAAAACAAAAAAAAA=</HashCode>
+      <FileName>Guvenlik\ParolaHasher.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="AccessMap.Core.RotaYontemleri.IRotaYontemi">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIBAAAAAAAABAAAAACABAAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>RotaYontemleri\IRotaYontemi.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
