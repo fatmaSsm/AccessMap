@@ -1,4 +1,4 @@
-# AccessMap
+# AccessMap || 🗺️
 
 AccessMap is an accessibility-focused campus navigation application developed for Muğla Sıtkı Koçman University (MSKÜ). It helps users plan routes between campus locations based on their mobility needs and report obstacles that may affect pedestrian access.
 
@@ -112,10 +112,13 @@ Obstacle reports and account data are local to the installation. A centralized d
 
 Campus road network data is derived from [OpenStreetMap](https://www.openstreetmap.org/copyright) and includes manually added or corrected path segments. OpenStreetMap data is attributed to © OpenStreetMap contributors under the ODbL, as identified in the embedded dataset. The map uses [Leaflet](https://leafletjs.com/) (its license is included with the bundled assets) and CARTO map tiles.
 
-## Author
+---
 
-**Fatma Susam**  
-Information Systems Engineering | Muğla Sıtkı Koçman University
+## 📬 Contact
 
-- GitHub: [fatmaSsm](https://github.com/fatmaSsm)
-- Portfolio: [fatmassm.github.io/myPortfolio](https://fatmassm.github.io/myPortfolio/)
+Fatma Susam
+
+[![GitHub](https://img.shields.io/badge/GitHub-fatmaSsm-181717?style=for-the-badge&logo=github)](https://github.com/fatmaSsm)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/fatma-susam/)
+
+---
